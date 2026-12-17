@@ -1,0 +1,39 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.hostname = "taskflow-vm"
+  config.vm.network "private_network", ip: "192.168.56.50"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "taskflow-ssed-vm"
+    vb.memory = "2048"
+    vb.cpus = 2
+  end
+
+  config.vm.provision "file", source: "./docker-compose.vm.yml", destination: "/home/vagrant/docker-compose.yml"
+  config.vm.provision "file", source: "../backend/db/init.sql", destination: "/home/vagrant/init.sql"
+
+  config.vm.provision "shell", inline: <<-SHELL
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -y
+    apt-get install -y ca-certificates curl gnupg ufw docker.io docker-compose-v2
+    systemctl enable --now docker
+    usermod -aG docker vagrant
+
+    mkdir -p /etc/docker
+    cat <<'EOF' > /etc/docker/daemon.json
+{
+  "insecure-registries": ["192.168.56.1:5000"]
+}
+EOF
+    systemctl restart docker
+
+    ufw allow OpenSSH
+    ufw allow 80/tcp
+    ufw --force enable
+
+    cd /home/vagrant
+    docker compose pull
+    docker compose up -d
+  SHELL
+end
