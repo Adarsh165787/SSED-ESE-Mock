@@ -109,15 +109,24 @@ Executed in WSL2 Ubuntu:
 
 ---
 
-## 6. Screenshot Checklist
+## 6. Submission Package & Screenshot Checklist
 
-- [ ] Lab 1: `docker compose ps`, `curl http://127.0.0.1/health`, and TaskFlow UI (`http://127.0.0.1/`)
-- [ ] Lab 2: `curl http://localhost:5000/v2/_catalog`, VM `docker ps` + `ufw status`, and TaskFlow UI via VM IP (`http://192.168.56.50/`)
-- [ ] Lab 3: `terraform state list`, `terraform output`, `terraform plan -detailed-exitcode`
-- [ ] Lab 4: `kubectl get pods,deployments,svc` and Pod replacement after `kubectl delete pod`
-- [ ] Lab 5: `helm lint --strict`, `helm history ssed-release`, `helm status ssed-release`
-- [ ] Lab 6: Prometheus `/targets` (all UP), Prometheus `/alerts` (`firing` alert during simulation), Grafana `TaskFlow Observability` dashboard (4 panels)
-- [ ] Final Scorecard: `verify.sh` output showing `38/38 Passed (100%)`
+- **Final PDF Report:** `SSED_Final_Submission.pdf` (Student: Adarsh Kumar | Roll No: `202401100300012` | CSE AI, Third Year | KIET Group of Institutions)
+- **Automated Grading & Written Answers Package (`submission/`):**
+  - `submission/report.json` and `submission/junit.xml` (audited: zero secrets/keys; ignored by `.gitignore` for Git cleanliness)
+  - `submission/EXAM_ANSWERS.md` (and root `EXAM_ANSWERS.md`)
+  - `submission/screenshots/` (12 genuine screenshots):
+    - [x] `lab1_compose_terminal.png` — `docker compose ps`, `nginx -t`, `curl -i http://127.0.0.1/health`
+    - [x] `lab1_taskflow_login.png` & `lab1_taskflow_ui.png` — TaskFlow UI served via Nginx at `http://127.0.0.1/`
+    - [x] `lab2_registry_vm_terminal.png` — Registry catalog/tags + SSH `docker ps` & `sudo ufw status` on VM
+    - [x] `lab2_vm_taskflow_ui.png` — TaskFlow UI via Ubuntu VM IP `http://192.168.56.50/`
+    - [x] `lab3_terraform_terminal.png` — `terraform state list`, `terraform output`, `terraform plan -detailed-exitcode`
+    - [x] `lab4_kubernetes_terminal.png` — `kubectl get pods,deployments,svc -o wide` & Pod self-healing replacement
+    - [x] `lab5_helm_terminal.png` — `helm lint --strict`, install, upgrade (`2.0.0`), rollback (Rev 3), `helm history`, uninstall
+    - [x] `lab6_prometheus_targets.png` — Prometheus `/targets` (4/4 UP)
+    - [x] `lab6_prometheus_alerts.png` — Prometheus `/alerts` (latency, downtime, 5xx rules)
+    - [x] `lab6_grafana_dashboard.png` — Grafana `TaskFlow Observability` dashboard (4 live panels)
+    - [x] `final_verify_38_of_38.png` — Full `verify.sh` scorecard (`38 / 38 Passed`, `100 / 100 points`)
 
 ---
 
