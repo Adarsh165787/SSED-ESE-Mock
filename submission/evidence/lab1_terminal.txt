@@ -1,0 +1,10 @@
+$ docker compose ps
+NAME                  IMAGE                                COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+demo_ese-backend-1    localhost:5000/ssed-backend:1.0.0    "docker-entrypoint.s…"   backend    46 minutes ago   Up 13 minutes (healthy)   3000/tcp
+demo_ese-frontend-1   localhost:5000/ssed-frontend:1.0.0   "/docker-entrypoint.…"   frontend   46 minutes ago   Up 20 minutes (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+demo_ese-postgres-1   postgres:16-alpine                   "docker-entrypoint.s…"   postgres   46 minutes ago   Up 20 minutes (healthy)   5432/tcp
+demo_ese-redis-1      redis:7-alpine                       "docker-entrypoint.s…"   redis      46 minutes ago   Up 20 minutes (healthy)   6379/tcp
+
+$ docker compose exec -T frontend nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful

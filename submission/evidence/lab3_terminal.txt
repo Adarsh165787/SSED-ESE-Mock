@@ -1,0 +1,31 @@
+$ terraform -chdir=terraform state list
+docker_container.backend
+docker_container.frontend
+docker_container.postgres
+docker_container.redis
+docker_image.backend
+docker_image.frontend
+docker_image.postgres
+docker_image.redis
+docker_network.tf_app_net
+
+$ terraform -chdir=terraform output
+app_url = "http://localhost:8090"
+frontend_container_name = "ssed-tf-frontend"
+network_name = "ssed-tf-net"
+
+$ terraform -chdir=terraform plan -detailed-exitcode
+[0m[1mdocker_image.frontend: Refreshing state... [id=sha256:30513658e7091fe84c09043032fec55b2c807efd523399840dafec086a96a6e2localhost:5000/ssed-frontend:1.0.0][0m
+[0m[1mdocker_image.postgres: Refreshing state... [id=sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2epostgres:16-alpine][0m
+[0m[1mdocker_network.tf_app_net: Refreshing state... [id=cbf8837ee6039a70b0f9b4b34e9baff7fca4b81a302b2e77bb0b7368e52de052][0m
+[0m[1mdocker_image.backend: Refreshing state... [id=sha256:f17abe1d5059ec44666fb1ca2bc43663b085f48a82a5aadf83216a95e9a5dc7clocalhost:5000/ssed-backend:1.0.0][0m
+[0m[1mdocker_image.redis: Refreshing state... [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine][0m
+[0m[1mdocker_container.redis: Refreshing state... [id=bbeb0412a8ec27515502ce3ce55410c2e2caaf99f6a45bd096d1d95d682ec8ee][0m
+[0m[1mdocker_container.postgres: Refreshing state... [id=ca4552ba23dfc242930d809a6ed0275317c94cdbfbad666d64c221108e0d5c05][0m
+[0m[1mdocker_container.backend: Refreshing state... [id=244f56e74399161c00b4c53c4951ccb9a5b363ef0f7a3a9b154a75e3e3e95dba][0m
+[0m[1mdocker_container.frontend: Refreshing state... [id=ab9ab6e760892d473857e05f158701a79c4dbc10dee68b07589d36c6d6cf0a9b][0m
+
+[0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+
+[0mTerraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

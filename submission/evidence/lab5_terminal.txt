@@ -1,0 +1,34 @@
+$ helm lint --strict ./helm/ssed-makeup
+==> Linting ./helm/ssed-makeup
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+$ helm install ssed-release ./helm/ssed-makeup -n ssed-helm-evidence --set image.tag=1.0.0 --wait
+NAME: ssed-release
+LAST DEPLOYED: Thu Dec 17 18:14:23 2026
+NAMESPACE: ssed-helm-evidence
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+
+$ helm upgrade ssed-release ./helm/ssed-makeup -n ssed-helm-evidence --set image.tag=2.0.0 --atomic --wait
+Release "ssed-release" has been upgraded. Happy Helming!
+NAME: ssed-release
+LAST DEPLOYED: Thu Dec 17 18:14:31 2026
+NAMESPACE: ssed-helm-evidence
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+
+$ helm rollback ssed-release 1 -n ssed-helm-evidence --wait
+Rollback was a success! Happy Helming!
+
+$ helm history ssed-release -n ssed-helm-evidence
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Thu Dec 17 18:14:23 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Install complete
+2       	Thu Dec 17 18:14:31 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Upgrade complete
+3       	Thu Dec 17 18:14:51 2026	deployed  	ssed-makeup-0.1.0	1.0.0      	Rollback to 1   
+
+$ helm uninstall ssed-release -n ssed-helm-evidence
+release "ssed-release" uninstalled

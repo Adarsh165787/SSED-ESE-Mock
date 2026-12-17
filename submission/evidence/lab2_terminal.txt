@@ -1,0 +1,25 @@
+$ curl -sS http://localhost:5000/v2/_catalog
+{"repositories":["ssed-backend","ssed-frontend"]}
+
+$ curl -sS http://localhost:5000/v2/ssed-frontend/tags/list
+{"name":"ssed-frontend","tags":["1.0.0","2.0.0"]}
+
+$ curl -sS http://localhost:5000/v2/ssed-backend/tags/list
+{"name":"ssed-backend","tags":["1.0.0"]}
+
+$ ssh vagrant@192.168.56.50 'docker ps && sudo ufw status'
+NAMES                IMAGE                                   STATUS                    PORTS
+vagrant-frontend-1   192.168.56.1:5000/ssed-frontend:1.0.0   Up 38 minutes             0.0.0.0:80->80/tcp, [::]:80->80/tcp
+vagrant-backend-1    192.168.56.1:5000/ssed-backend:1.0.0    Up 38 minutes             3000/tcp
+vagrant-postgres-1   postgres:16-alpine                      Up 39 minutes (healthy)   5432/tcp
+vagrant-redis-1      redis:7-alpine                          Up 39 minutes (healthy)   6379/tcp
+---
+Status: active
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW       Anywhere                  
+80/tcp                     ALLOW       Anywhere                  
+OpenSSH (v6)               ALLOW       Anywhere (v6)             
+80/tcp (v6)                ALLOW       Anywhere (v6)             
+
